@@ -306,7 +306,7 @@ Quy trình học đa nhiệm tổng thể được minh họa ở Hình~\ref{fig
 \end{figure}
 
 \subsection{Mô hình 1: Bidirectional LSTM (\texttt{BidirLSTM})}
-Mô hình \texttt{BidirLSTM} (Hình~\ref{fig:lstm}) ánh xạ chuỗi chỉ số từ sang không gian vector nhúng $d=300$ kèm điều chuẩn Dropout ($0.3$), bỏ qua các vị trí đệm khi tính toán hồi quy và đi qua 2 tầng LSTM hai chiều ($h=256$ mỗi chiều). Trạng thái ẩn cuối cùng ở chiều xuôi ($h_T^{\rightarrow}$) và chiều ngược ($h_1^{\leftarrow}$) được ghép nối thành vector biểu diễn ngữ nghĩa chung $[h_T^{\rightarrow}; h_1^{\leftarrow}] \in \mathbb{R}^{512}$, sau đó đi qua hai tầng tuyến tính độc lập để dự đoán đồng thời Sentiment ($512 \to 2$) và Topic ($512 \to 3$).
+Mô hình \texttt{BidirLSTM} (Hình~\ref{fig:lstm}) ánh xạ chuỗi chỉ số từ sang không gian vector nhúng $d=300$, bỏ qua các vị trí đệm khi tính toán hồi quy và đi qua 2 tầng LSTM hai chiều ($h=256$ mỗi chiều). Trạng thái ẩn cuối cùng ở chiều xuôi ($h_T^{\rightarrow}$) và chiều ngược ($h_1^{\leftarrow}$) được ghép nối thành vector biểu diễn ngữ nghĩa chung $[h_T^{\rightarrow}; h_1^{\leftarrow}] \in \mathbb{R}^{512}$, sau đó đi qua hai tầng tuyến tính độc lập để dự đoán đồng thời Sentiment ($512 \to 2$) và Topic ($512 \to 3$).
 
 \begin{figure}[H]
 \centering
@@ -346,7 +346,7 @@ Mô hình \texttt{BidirLSTM} (Hình~\ref{fig:lstm}) ánh xạ chuỗi chỉ số
       \node[dashedframe, fit=(f1)(bt), inner sep=8pt, label={[font=\scriptsize\sffamily,color=bwGray,yshift=0.35cm]above:2 tầng BiLSTM xếp chồng ($h=256$)}] (encframe) {};
     \end{scope}
 
-    \node[modboxfill, right=1.05cm of $(ft)!0.5!(bt)$, minimum width=1.65cm] (cat) {$\big[h_T^{\rightarrow};\, h_1^{\leftarrow}\big]$\\{\scriptsize $\mathbb{R}^{512}$, Drop $0.3$}};
+    \node[modboxfill, right=1.05cm of $(ft)!0.5!(bt)$, minimum width=1.65cm] (cat) {$\big[h_T^{\rightarrow};\, h_1^{\leftarrow}\big]$\\{\scriptsize $\mathbb{R}^{512}$}};
     \draw[arr] (ft.east) -| ($(cat.west)+(-0.38,0)$) -- ($(cat.west)+(0,-0.12)$);
     \draw[arr] (b1.north) -- ++(0,0.28) -| (cat.north);
 
@@ -372,7 +372,7 @@ Mô hình \texttt{BidirLSTM} (Hình~\ref{fig:lstm}) ánh xạ chuỗi chỉ số
 \end{figure}
 
 \subsection{Mô hình 2: Bidirectional GRU (\texttt{BidirRNN})}
-Mô hình \texttt{BidirRNN} (Hình~\ref{fig:rnn}) sử dụng 2 tầng \textbf{Bidirectional GRU} với dung lượng gọn nhẹ hơn ($d=128$, $h=96$ mỗi chiều, vector biểu diễn chung $\mathbb{R}^{192}$, Dropout $0.35$). Quá trình huấn luyện kết hợp cắt chuẩn gradient (\textit{gradient clipping}) ở ngưỡng $1.0$ để ổn định lan truyền ngược và giảm tốc độ học tự động khi chỉ số F1 trên tập kiểm định đi vào trạng thái bão hòa.
+Mô hình \texttt{BidirRNN} (Hình~\ref{fig:rnn}) sử dụng 2 tầng \textbf{Bidirectional GRU} với dung lượng gọn nhẹ hơn ($d=128$, $h=96$ mỗi chiều, vector biểu diễn chung $\mathbb{R}^{192}$). Quá trình huấn luyện kết hợp cắt chuẩn gradient (\textit{gradient clipping}) ở ngưỡng $1.0$ để ổn định lan truyền ngược và giảm tốc độ học tự động khi chỉ số F1 trên tập kiểm định đi vào trạng thái bão hòa.
 
 \begin{figure}[H]
 \centering
@@ -412,7 +412,7 @@ Mô hình \texttt{BidirRNN} (Hình~\ref{fig:rnn}) sử dụng 2 tầng \textbf{B
       \node[dashedframe, fit=(f1)(bt), inner sep=8pt, label={[font=\scriptsize\sffamily,color=bwGray,yshift=0.35cm]above:2 tầng BiGRU xếp chồng ($h=96$)}] (encframe) {};
     \end{scope}
 
-    \node[modboxfill, right=1.05cm of $(ft)!0.5!(bt)$, minimum width=1.65cm] (cat) {$\big[h_T^{\rightarrow};\, h_1^{\leftarrow}\big]$\\{\scriptsize $\mathbb{R}^{192}$, Drop $0.35$}};
+    \node[modboxfill, right=1.05cm of $(ft)!0.5!(bt)$, minimum width=1.65cm] (cat) {$\big[h_T^{\rightarrow};\, h_1^{\leftarrow}\big]$\\{\scriptsize $\mathbb{R}^{192}$}};
     \draw[arr] (ft.east) -| ($(cat.west)+(-0.38,0)$) -- ($(cat.west)+(0,-0.12)$);
     \draw[arr] (b1.north) -- ++(0,0.28) -| (cat.north);
 
@@ -479,7 +479,7 @@ Mô hình \texttt{MultiTaskTransformer} (Hình~\ref{fig:transformer}) cộng tr�
       \node[dashedframe, fit=(mha)(an2)(mhaL), inner sep=8pt, label={[font=\scriptsize\sffamily,color=bwGray]above:Transformer Encoder ($\times 2$ tầng)}] (tframe) {};
     \end{scope}
 
-    \node[modboxfill, right=0.85cm of tframe.east, minimum width=1.65cm] (pool) {\textbf{Masked Mean}\\$\frac{1}{L}\sum_{t} m_t z_t$\\{\scriptsize $\mathbb{R}^{256}$, Drop $0.3$}};
+    \node[modboxfill, right=0.85cm of tframe.east, minimum width=1.65cm] (pool) {\textbf{Masked Mean}\\$\frac{1}{L}\sum_{t} m_t z_t$\\{\scriptsize $\mathbb{R}^{256}$}};
     \draw[arr] (an2.east) -- ++(0.75,0) |- (pool.west);
 
     \node[neuron, above right=0.50cm and 0.90cm of pool] (s1) {};
@@ -526,7 +526,6 @@ Tần suất từ tối thiểu & 2 & 2 & 2 \\
 Kích thước Embedding & 300 & 128 & 256 \\
 Kích thước ẩn / FFN & $256 \times 2$ & $96 \times 2$ & 512 (8 heads) \\
 Số tầng mã hóa & 2 & 2 & 2 \\
-Tỷ lệ Dropout & 0.30 & 0.35 & 0.30 \\
 Bộ tối ưu & AdamW & AdamW & AdamW \\
 Learning Rate / Weight Decay & $10^{-3}$ / $10^{-3}$ & $5\times10^{-4}$ / $10^{-4}$ & $10^{-3}$ / $0.0$ \\
 Batch Size / Số epoch tối đa & 64 / 50 & 32 / 30 & 64 / 50 \\
@@ -537,6 +536,8 @@ Trọng số loss $(w_s, w_t)$ & $(1.0, 1.0)$ & $(1.0, 1.0)$ & $(1.0, 1.0)$ \\
 \end{tabular}%
 }
 \end{table}
+
+\textbf{Giao thức đối chiếu công bằng:} Cả ba mô hình được cố định cùng tập dữ liệu, cùng từ điển, cùng độ sâu $2$ tầng mã hóa, cùng bộ tối ưu \texttt{AdamW} và cùng hàm mất mát đa nhiệm $(w_s, w_t) = (1.0, 1.0)$. Các thông số huấn luyện riêng (như kích thước ẩn, tốc độ học, \textit{gradient clipping} và \textit{LR scheduler}) được tinh chỉnh theo đặc thù từng họ kiến trúc nhằm đảm bảo mỗi mô hình đạt trạng thái hội tụ ổn định nhất trước khi so sánh.
 
 % =======================================================================
 % 4. KẾT QUẢ THỰC NGHIỆM VÀ PHÂN TÍCH LỖI
@@ -586,7 +587,7 @@ MultiTaskTransformer & 0.93 & 0.94 & \textbf{0.95} & 0.77 & 0.87 \\
 }
 \end{table}
 
-\texttt{BidirRNN (BiGRU)} đạt kết quả cao nhất ở cả hai tác vụ (Avg F1 \textbf{0.915}) với dung lượng chỉ \textbf{1.95 MB} (nhỏ hơn $6.5\times$ so với \texttt{BidirLSTM}). Với tập dữ liệu cỡ ~10,500 câu ngắn, mô hình hồi quy có dung lượng vừa phải kết hợp Dropout $0.35$ và \texttt{ReduceLROnPlateau} giúp tổng quát hóa tốt hơn so với \texttt{Transformer} huấn luyện từ đầu.
+\texttt{BidirRNN (BiGRU)} đạt kết quả cao nhất ở cả hai tác vụ (Avg F1 \textbf{0.915}) với dung lượng chỉ \textbf{1.95 MB} (nhỏ hơn $6.5\times$ so với \texttt{BidirLSTM}). Với tập dữ liệu cỡ ~10,500 câu ngắn, mô hình hồi quy có dung lượng vừa phải kết hợp cơ chế giảm tốc độ học \texttt{ReduceLROnPlateau} giúp tổng quát hóa tốt hơn so với \texttt{Transformer} huấn luyện từ đầu.
 
 \subsection{Phân tích Learning Curves và Best Metrics (W\&B)}
 Hình~\ref{fig:wandb_best} và Hình~\ref{fig:wandb_curves} trích xuất từ bảng điều khiển Weights \& Biases của đợt chạy so sánh 3 kiến trúc theo từng epoch (\textit{lưu ý: đường \texttt{RNN-20260412-103036} trên biểu đồ sử dụng \texttt{topic\_loss\_weight=1.5} nên giá trị \texttt{val/loss} nằm cao hơn quanh mức 1.16--1.28; sau khi hiệu chỉnh về \texttt{1.0}, \texttt{best/val\_loss} của RNN giảm xuống còn \textbf{0.8633}}).
