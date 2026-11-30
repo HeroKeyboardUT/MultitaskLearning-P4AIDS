@@ -551,9 +551,9 @@ Sau khi đồng nhất trọng số loss và huấn luyện lại \texttt{RNN} (
 \centering
 \caption{So sánh hiệu năng tổng quan và kích thước checkpoint trên tập Test ($N = 2{,}884$).}
 \label{tab:overall}
-\small
-\renewcommand{\arraystretch}{1.35}
-\setlength{\tabcolsep}{9pt}
+\normalsize
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{7pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
@@ -571,13 +571,13 @@ MultiTaskTransformer & 0.93 & 0.93 & \textbf{0.91} & 0.86 & 0.895 & 6.27 MB \\
 \centering
 \caption{Chỉ số F1-score chi tiết theo từng lớp trên tập Test.}
 \label{tab:perclass}
-\small
-\renewcommand{\arraystretch}{1.35}
-\setlength{\tabcolsep}{9pt}
+\normalsize
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{8pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
-\textbf{Mô hình} & \texttt{negative} (1,345) & \texttt{positive} (1,539) & \texttt{lecturer} (2,216) & \texttt{training\_program} (525) & \texttt{facility} (143) \\
+\textbf{Mô hình} & \texttt{negative} & \texttt{positive} & \texttt{lecturer} & \texttt{training\_program} & \texttt{facility} \\
 \midrule
 \textbf{BidirRNN (BiGRU)} & \textbf{0.94} & \textbf{0.95} & \textbf{0.95} & \textbf{0.78} & \textbf{0.90} \\
 BidirLSTM & \textbf{0.94} & 0.94 & \textbf{0.95} & \textbf{0.78} & 0.89 \\

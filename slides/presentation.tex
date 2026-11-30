@@ -687,7 +687,8 @@
   \framesubtitle{Overall metrics and per-class F1 breakdown after aligning RNN loss weights}
   \begin{table}
     \centering
-    \footnotesize
+    \small
+    \setlength{\tabcolsep}{7pt}
     \begin{tabular}{lcccccc}
       \toprule
       \textbf{Model} & \textbf{Sent Acc} & \textbf{Sent F1} & \textbf{Topic Acc} & \textbf{Topic F1} & \textbf{Avg F1} & \textbf{Checkpoint} \\
@@ -704,19 +705,17 @@
   \vspace{0.15em}
   \begin{table}
     \centering
-    \scriptsize
-    \setlength{\tabcolsep}{6pt}
-    \resizebox{\textwidth}{!}{%
+    \small
+    \setlength{\tabcolsep}{8pt}
     \begin{tabular}{lccccc}
       \toprule
-      \textbf{Model} & \texttt{negative} (1,345) & \texttt{positive} (1,539) & \texttt{lecturer} (2,216) & \texttt{training\_program} (525) & \texttt{facility} (143) \\
+      \textbf{Model} & \texttt{negative} & \texttt{positive} & \texttt{lecturer} & \texttt{training\_program} & \texttt{facility} \\
       \midrule
       \textbf{BidirRNN (BiGRU)} & \textbf{0.94} & \textbf{0.95} & \textbf{0.95} & \textbf{0.78} & \textbf{0.90} \\
       BidirLSTM                 & \textbf{0.94} & 0.94          & \textbf{0.95} & \textbf{0.78} & 0.89 \\
       MultiTaskTransformer      & 0.93          & 0.94          & \textbf{0.95} & 0.77          & 0.87 \\
       \bottomrule
-    \end{tabular}%
-    }
+    \end{tabular}
   \end{table}
 
   \vspace{0.2cm}
